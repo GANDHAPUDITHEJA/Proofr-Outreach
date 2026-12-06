@@ -24,6 +24,9 @@ __pycache__/
 .coverage.*
 htmlcov/
 
+# Local tests (kept out of the submitted repository)
+/tests/
+
 # Logs and common OS-generated files
 *.log
 .DS_Store
