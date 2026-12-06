@@ -1,0 +1,30 @@
+{% extends "base.html" %}{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1 class="text-3xl font-bold mb-6">Where your outreach stands</h1>
+{% include "_counts.html" %}
+{% if rows %}
+<div class="bg-white border border-line rounded-xl overflow-x-auto">
+  <table class="w-full text-left">
+    <thead class="text-sm text-muted border-b border-line"><tr><th class="px-5 py-3 font-semibold">Person</th><th class="px-5 py-3 font-semibold">Startup</th><th class="px-5 py-3 font-semibold">Subject</th><th class="px-5 py-3 font-semibold">Status</th></tr></thead>
+    <tbody class="divide-y divide-line">
+    {% for r in rows %}
+      <tr>
+        <td class="px-5 py-3"><a class="font-semibold hover:underline" href="/people/{{ r.founder_id }}">{{ r.fname }}</a></td>
+        <td class="px-5 py-3 text-muted">{{ r.sname }}</td>
+        <td class="px-5 py-3 text-muted max-w-xs truncate"><a href="/messages/{{ r.founder_id }}" class="hover:underline">{{ r.subject }}</a></td>
+        <td class="px-5 py-3">
+          <select class="field !w-auto !py-1" name="status" aria-label="Status for {{ r.fname }}"
+                  hx-post="/dashboard/{{ r.founder_id }}/status" hx-target="#counts" hx-swap="outerHTML"
+                  hx-headers='{"X-CSRF-Token":"{{ csrf_token }}"}'>
+            {% for s in STATUSES %}<option value="{{ s }}" {{ 'selected' if s == r.status }}>{{ LABELS[s] }}</option>{% endfor %}
+          </select>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="bg-white border border-line rounded-xl p-8"><p class="mb-4">Nothing to track yet. Once you write an email it shows up here.</p><a class="btn btn-primary" href="/people">Find people</a></div>
+{% endif %}
+{% endblock %}

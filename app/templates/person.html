@@ -1,0 +1,38 @@
+{% extends "base.html" %}{% block title %}{{ p.name }}{% endblock %}
+{% block content %}
+<a href="/people" class="text-sm text-muted hover:underline">Back to people</a>
+<h1 class="text-3xl font-bold mt-2">{{ p.name }}</h1>
+<p class="text-muted mb-6">{{ p.role }} at {{ p.sname }}, {{ p.city }}</p>
+
+<div class="grid md:grid-cols-3 gap-5">
+  <section class="md:col-span-2 grid gap-5">
+    <div class="bg-white border border-line rounded-xl p-5">
+      <h2 class="font-bold text-lg mb-2">What you have in common</h2>
+      <ul class="list-disc pl-5 grid gap-1">{% for r in reasons %}<li>{{ r }}</li>{% endfor %}</ul>
+    </div>
+    <div class="bg-white border border-line rounded-xl p-5">
+      <h2 class="font-bold text-lg mb-3">Background</h2>
+      <dl class="grid gap-3 text-[0.98rem]">
+        <div><dt class="text-sm text-muted">Education</dt><dd>{{ p.education|join(', ') or 'Not added yet' }}</dd></div>
+        <div><dt class="text-sm text-muted">Past companies</dt><dd>{{ p.past_companies|join(', ') or 'Not added yet' }}</dd></div>
+        <div><dt class="text-sm text-muted">Skills</dt><dd>{{ p.skills|join(', ') or 'Not added yet' }}</dd></div>
+      </dl>
+    </div>
+  </section>
+  <aside class="grid gap-5 content-start">
+    <div class="bg-white border border-line rounded-xl p-5">
+      <h2 class="font-bold text-lg">{{ p.sname }}</h2>
+      <p class="text-sm text-muted mb-2">{{ p.sector }}, {{ p.stage }}</p>
+      <p class="mb-3">{{ p.description }}</p>
+      {% if p.website %}<a class="underline text-sm" href="https://{{ p.website }}" target="_blank" rel="noopener">{{ p.website }}</a>{% endif %}
+      {% if p.source_url %}<p class="text-sm mt-2"><a class="underline" href="{{ p.source_url }}" target="_blank" rel="noopener">Source</a></p>{% endif %}
+    </div>
+    <div class="bg-white border border-line rounded-xl p-5 text-sm">
+      <div class="text-muted">Email address</div>
+      <div class="font-semibold">{{ p.email or 'Not found yet' }}</div>
+      <div class="text-muted mt-1">Status: {{ p.email_status|replace('_',' ') }}</div>
+    </div>
+    <a href="/messages/{{ p.id }}" class="btn btn-primary justify-center">{{ 'Open draft' if email else 'Write email' }}</a>
+  </aside>
+</div>
+{% endblock %}

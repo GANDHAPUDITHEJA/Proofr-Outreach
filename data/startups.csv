@@ -1,0 +1,41 @@
+startup_name,sector,city,stage,website,description,founder_name,role,education,past_companies,skills,email,email_status,source_url
+Razorpay,fintech,Bengaluru,Late stage,razorpay.com,Payments and banking stack for businesses,Harshil Mathur,Co-founder & CEO,IIT Roorkee,,payments;product;sales,,unverified,https://razorpay.com/
+Groww,fintech,Bengaluru,Public,groww.in,Investing platform for retail users,Lalit Keshre,Co-founder & CEO,IIT Bombay,Flipkart,product;engineering;fintech,,unverified,https://groww.in/
+Meesho,e-commerce,Bengaluru,Late stage,meesho.com,Social commerce marketplace,Vidit Aatrey,Co-founder & CEO,IIT Delhi,,e-commerce;product;growth,,unverified,https://www.meesho.com/
+Zepto,quick commerce,Mumbai,Late stage,zeptonow.com,10-minute grocery delivery,Aadit Palicha,Co-founder & CEO,Stanford University,,operations;logistics;growth,,unverified,https://www.zeptonow.com/
+CRED,fintech,Bengaluru,Late stage,cred.club,Rewards platform for credit card payments,Kunal Shah,Founder & CEO,,FreeCharge,product;consumer;fintech,,unverified,https://cred.club/
+Zerodha,fintech,Bengaluru,Bootstrapped,zerodha.com,Discount stockbroker,Nithin Kamath,Founder & CEO,,,trading;fintech;product,,unverified,https://zerodha.com/
+PhonePe,fintech,Bengaluru,Late stage,phonepe.com,Digital payments and financial services,Sameer Nigam,Founder & CEO,,,payments;fintech;product,,unverified,https://www.phonepe.com/
+Swiggy,food delivery,Bengaluru,Public,swiggy.com,Food delivery and quick commerce,Sriharsha Majety,Co-founder & CEO,IIM Calcutta;BITS Pilani,,operations;logistics;consumer,,unverified,https://www.swiggy.com/
+Zomato,food delivery,Gurugram,Public,zomato.com,Restaurant discovery and food delivery,Deepinder Goyal,Founder & CEO,IIT Delhi,,product;consumer;food,,unverified,https://www.zomato.com/
+Paytm,fintech,Noida,Public,paytm.com,Digital payments and financial services,Vijay Shekhar Sharma,Founder & CEO,,,payments;fintech;product,,unverified,https://paytm.com/
+Nykaa,e-commerce,Mumbai,Public,nykaa.com,Beauty and lifestyle commerce,Falguni Nayar,Founder & CEO,IIM Ahmedabad,Kotak Mahindra,consumer;retail;marketing,,unverified,https://www.nykaa.com/
+Lenskart,e-commerce,Gurugram,Late stage,lenskart.com,Omnichannel eyewear retailer,Peyush Bansal,Co-founder & CEO,,,consumer;retail;product,,unverified,https://www.lenskart.com/
+Urban Company,services,Gurugram,Late stage,urbancompany.com,Home and beauty services marketplace,Abhiraj Singh Bhal,Co-founder & CEO,,,marketplace;operations;consumer,,unverified,https://www.urbancompany.com/
+Ather Energy,mobility,Bengaluru,Late stage,atherenergy.com,Electric scooters and charging network,Tarun Mehta,Co-founder & CEO,IIT Madras,,mobility;engineering;operations,,unverified,https://www.atherenergy.com/
+Delhivery,logistics,Gurugram,Public,delhivery.com,Integrated logistics and supply chain services,Sahil Barua,Co-founder & CEO,IIM Bangalore,Bain & Company,logistics;operations;technology,,unverified,https://www.delhivery.com/
+BrowserStack,saas,Mumbai,Late stage,browserstack.com,Software testing platform,Ritesh Arora,Co-founder & CEO,IIT Bombay,,saas;engineering;developer tools,,unverified,https://www.browserstack.com/
+Postman,saas,Bengaluru,Late stage,postman.com,API development platform,Abhinav Asthana,Co-founder & CEO,BITS Pilani,,saas;engineering;developer tools,,unverified,https://www.postman.com/
+Darwinbox,hr tech,Hyderabad,Late stage,darwinbox.com,Human resources software platform,Rohit Chennamaneni,Co-founder,,,saas;hr tech;product,,unverified,https://www.darwinbox.com/
+ACKO,insurtech,Bengaluru,Late stage,acko.com,Digital insurance platform,Varun Dua,Founder & CEO,IIM Ahmedabad,Future Generali,insurtech;finance;product,,unverified,https://www.acko.com/
+Digit Insurance,insurtech,Bengaluru,Public,godigit.com,Digital general insurance company,Kamesh Goyal,Founder & Chairman,,,insurtech;finance;operations,,unverified,https://www.godigit.com/
+CoinDCX,fintech,Mumbai,Late stage,coindcx.com,Cryptocurrency exchange and financial services,Sumit Gupta,Co-founder & CEO,IIT Bombay,,fintech;engineering;trading,,unverified,https://coindcx.com/
+Dream11,gaming,Mumbai,Late stage,dream11.com,Fantasy sports platform,Harsh Jain,Co-founder & CEO,University of Pennsylvania,,gaming;consumer;product,,unverified,https://www.dream11.com/
+Unacademy,edtech,Bengaluru,Late stage,unacademy.com,Online learning platform,Gaurav Munjal,Co-founder & CEO,,,edtech;product;content,,unverified,https://unacademy.com/
+PhysicsWallah,edtech,Noida,Late stage,pw.live,Online education and test preparation,Alakh Pandey,Founder & CEO,,,edtech;content;education,,unverified,https://www.pw.live/
+boAt,consumer electronics,Gurugram,Late stage,boat-lifestyle.com,Consumer audio and wearable devices,Aman Gupta,Co-founder,,,consumer;retail;marketing,,unverified,https://www.boat-lifestyle.com/
+Mamaearth,consumer goods,Gurugram,Public,mamaearth.in,Personal care and beauty products,Varun Alagh,Co-founder & CEO,IIM Calcutta,Hindustan Unilever,consumer;retail;marketing,,unverified,https://mamaearth.in/
+Cars24,automotive,Gurugram,Late stage,cars24.com,Used vehicle marketplace,Vikram Chopra,Co-founder & CEO,IIT Bombay,,marketplace;automotive;operations,,unverified,https://www.cars24.com/
+OfBusiness,fintech,Gurugram,Late stage,ofbusiness.com,B2B commerce and financing platform,Asish Mohapatra,Co-founder & CEO,,,fintech;commerce;operations,,unverified,https://www.ofbusiness.com/
+Moglix,commerce,Noida,Late stage,moglix.com,B2B industrial commerce platform,Rahul Garg,Founder & CEO,IIT Kanpur,,commerce;operations;technology,,unverified,https://www.moglix.com/
+Infra.Market,commerce,Thane,Late stage,inframarket.in,Construction materials and supply chain platform,Souvik Sengupta,Co-founder & CEO,,,commerce;operations;construction,,unverified,https://www.inframarket.in/
+Apna,jobs marketplace,Bengaluru,Late stage,apna.co,Jobs and professional networking platform,Nirmit Parikh,Founder & CEO,,,jobs;marketplace;product,,unverified,https://apna.co/
+InMobi,adtech,Bengaluru,Late stage,inmobi.com,Mobile advertising and marketing platform,Naveen Tewari,Founder & CEO,IIT Kanpur;Harvard Business School,,adtech;marketing;technology,,unverified,https://www.inmobi.com/
+FreshToHome,food commerce,Bengaluru,Late stage,freshtohome.com,Online fresh fish and meat marketplace,Shan Kadavil,Co-founder & CEO,,,food;commerce;operations,,unverified,https://www.freshtohome.com/
+Slice,fintech,Bengaluru,Late stage,sliceit.com,Consumer payments and financial services,Rajan Bajaj,Founder & CEO,,,fintech;payments;consumer,,unverified,https://www.sliceit.com/
+Chargebee,saas,Chennai,Late stage,chargebee.com,Subscription billing and revenue management software,Krish Subramanian,Co-founder & CEO,,,saas;finance;engineering,,unverified,https://www.chargebee.com/
+Zoho,saas,Chennai,Bootstrapped,zoho.com,Business software suite,Sridhar Vembu,Founder & CEO,Princeton University,,saas;engineering;product,,unverified,https://www.zoho.com/
+Druva,saas,Pune,Late stage,druva.com,Cloud data protection platform,Jaspreet Singh,Founder & CEO,,,saas;cloud;security,,unverified,https://www.druva.com/
+Whatfix,saas,Bengaluru,Late stage,whatfix.com,Digital adoption and in-app guidance platform,Khadim Batti,Co-founder & CEO,,,saas;product;enterprise,,unverified,https://whatfix.com/
+NoBroker,real estate,Bengaluru,Late stage,nobroker.in,Property rental and real estate marketplace,Amit Kumar Agarwal,Co-founder & CEO,IIT Kanpur;IIM Ahmedabad,,real estate;marketplace;product,,unverified,https://www.nobroker.in/
+Spinny,automotive,Gurugram,Late stage,spinny.com,Used car buying and selling marketplace,Niraj Singh,Co-founder & CEO,,,automotive;marketplace;operations,,unverified,https://www.spinny.com/

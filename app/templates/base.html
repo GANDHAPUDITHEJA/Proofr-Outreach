@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Outreach{% endblock %} | Proofr Outreach</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/htmx.org@1.9.12"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  colors: { ink: '#17233B', canvas: '#F3F5F8', line: '#DDE2EA', muted: '#5B6678', gold: '#E0A100', pine: '#2E7D5B', rose: '#B4443A' },
+  fontFamily: { head: ['Bricolage Grotesque', 'sans-serif'], body: ['Source Sans 3', 'sans-serif'] } } } }
+</script>
+<style>
+  body { font-family: 'Source Sans 3', sans-serif; }
+  h1, h2, h3, .font-head { font-family: 'Bricolage Grotesque', sans-serif; }
+  :focus-visible { outline: 2px solid #E0A100; outline-offset: 2px; }
+  .btn { display:inline-flex; align-items:center; gap:.4rem; padding:.55rem 1rem; border-radius:.5rem; font-weight:600; font-size:.95rem; cursor:pointer; }
+  .btn-primary { background:#17233B; color:#fff; } .btn-primary:hover { background:#24365a; }
+  .btn-ghost { border:1px solid #DDE2EA; background:#fff; color:#17233B; } .btn-ghost:hover { background:#F3F5F8; }
+  .field { width:100%; border:1px solid #DDE2EA; border-radius:.5rem; padding:.55rem .75rem; background:#fff; }
+  .chip { display:inline-block; padding:.15rem .6rem; border-radius:999px; background:#FFF4D1; color:#6b4b00; font-size:.85rem; }
+</style>
+</head>
+<body class="bg-canvas text-ink min-h-screen">
+<div class="flex flex-col md:flex-row min-h-screen">
+  {% if authenticated %}
+  <aside class="bg-ink text-white md:w-60 md:min-h-screen p-4 md:p-6 flex md:flex-col gap-4 md:gap-8 items-center md:items-stretch">
+    <div class="font-head text-xl font-bold">Outreach<span class="text-gold">.</span></div>
+    <nav class="flex md:flex-col gap-1 text-[0.95rem] flex-1 md:flex-none overflow-x-auto">
+      {% for key, label, href in [('profile','Your profile','/profile'),('people','People','/people'),('messages','Messages','/messages'),('dashboard','Dashboard','/dashboard')] %}
+      <a href="{{ href }}" class="px-3 py-2 rounded-lg whitespace-nowrap {{ 'bg-white/15 font-semibold' if active == key else 'text-white/75 hover:bg-white/10' }}">{{ label }}</a>
+      {% endfor %}
+    </nav>
+    <div class="hidden md:block mt-auto">
+      <p class="text-xs text-white/60 mb-2 truncate" title="{{ account_email }}">{{ account_email }}</p>
+      <form action="/logout" method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button class="text-xs text-white/75 hover:text-white" type="submit">Log out</button>
+      </form>
+      <p class="text-xs text-white/60 mt-4 leading-relaxed">Test emails go only to your own address, never to founders.</p>
+    </div>
+  </aside>
+  {% endif %}
+  <main class="flex-1 p-5 md:p-10 {{ 'max-w-5xl' if authenticated else 'max-w-lg mx-auto' }} w-full">
+    {% block content %}{% endblock %}
+  </main>
+</div>
+</body>
+</html>

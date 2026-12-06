@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}Log in{% endblock %}
+{% block content %}
+<div class="bg-white border border-line rounded-xl p-7">
+  <div class="font-head text-2xl font-bold mb-1">Welcome back</div>
+  <p class="text-muted mb-6">Log in to continue your outreach.</p>
+  {% if error %}<div class="mb-5 rounded-lg border border-rose/40 bg-[#FBECEA] px-4 py-3" role="alert">{{ error }}</div>{% endif %}
+  <form action="/login" method="post" class="grid gap-4">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <div><label class="font-semibold text-sm" for="email">Email</label><input class="field" id="email" name="email" type="email" autocomplete="email" required></div>
+    <div><label class="font-semibold text-sm" for="password">Password</label><input class="field" id="password" name="password" type="password" autocomplete="current-password" required></div>
+    <button class="btn btn-primary justify-center" type="submit">Log in</button>
+  </form>
+  <p class="text-sm text-muted mt-5">New here? <a class="font-semibold text-ink hover:underline" href="/register">Create an account</a></p>
+</div>
+{% endblock %}

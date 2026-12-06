@@ -1,0 +1,31 @@
+{% extends "base.html" %}{% block title %}Email to {{ p.name }}{% endblock %}
+{% block content %}
+<a href="/people/{{ p.id }}" class="text-sm text-muted hover:underline">Back to {{ p.name }}</a>
+<h1 class="text-3xl font-bold mt-2 mb-1">Email to {{ p.name }}</h1>
+<p class="text-muted mb-6">{{ p.role }} at {{ p.sname }}. The draft uses only facts you share with them. Edit freely.</p>
+{% if notice %}<div class="mb-5 rounded-lg border border-pine/40 bg-[#E9F5EE] px-4 py-3">{{ notice }}</div>{% endif %}
+{% if error %}<div class="mb-5 rounded-lg border border-rose/40 bg-[#FBECEA] px-4 py-3">{{ error }}</div>{% endif %}
+
+<form method="post" class="bg-white border border-line rounded-xl p-5 grid gap-4">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <div><label class="font-semibold text-sm" for="subject">Subject</label><input class="field" id="subject" name="subject" value="{{ email.subject }}"></div>
+  <div><label class="font-semibold text-sm" for="body">Message</label><textarea class="field" id="body" name="body" rows="12">{{ email.body }}</textarea></div>
+  <div class="flex flex-wrap gap-3 items-center">
+    <button class="btn btn-ghost" type="submit" formaction="/messages/{{ p.id }}/save">Save draft</button>
+    <button class="btn btn-primary" type="submit" formaction="/messages/{{ p.id }}/send">Send test to myself</button>
+    <span class="text-sm text-muted">
+      {% if test_to %}Goes to your account email ({{ test_to }}) only.
+      {% elif test_recipient_configured %}For safety, TEST_RECIPIENT must match your account login email.
+      {% else %}Set TEST_RECIPIENT to your account login email in .env to enable.{% endif %}
+    </span>
+  </div>
+</form>
+
+<form method="post" action="/messages/{{ p.id }}/regenerate" class="mt-5 flex gap-3 items-center">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <label class="text-sm font-semibold" for="tone">Rewrite in a different tone</label>
+  <select class="field !w-auto" id="tone" name="tone"><option value="casual">Casual</option><option value="formal">Formal</option></select>
+  <button class="btn btn-ghost" type="submit">Rewrite draft</button>
+  <span class="text-sm text-muted">This replaces your current text.</span>
+</form>
+{% endblock %}

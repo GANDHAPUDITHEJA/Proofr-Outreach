@@ -1,0 +1,39 @@
+{% extends "base.html" %}{% block title %}Your profile{% endblock %}
+{% block content %}
+<h1 class="text-3xl font-bold mb-2">Tell us about you</h1>
+<p class="text-muted mb-6 max-w-xl">We match you with founders using only what you add here. Upload a CV or fill the form. You can edit everything before saving.</p>
+{% if notice %}<div class="mb-6 rounded-lg border border-gold/50 bg-[#FFF8E1] px-4 py-3">{{ notice }}</div>{% endif %}
+
+<form action="/profile/upload" method="post" enctype="multipart/form-data" class="bg-white border border-line rounded-xl p-5 mb-8 flex flex-col sm:flex-row gap-3 sm:items-center">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <div class="flex-1">
+    <label for="cv" class="font-semibold block mb-1">Upload your CV (PDF)</label>
+    <input id="cv" type="file" name="cv" accept="application/pdf" required class="text-sm">
+    <label for="provider" class="font-semibold text-sm block mt-4 mb-1">Extraction model</label>
+    <select class="field" id="provider" name="provider">
+      <option value="ollama" {{ 'selected' if selected_provider == 'ollama' }}>Local Ollama (private)</option>
+      <option value="groq" {{ 'selected' if selected_provider == 'groq' }}>Groq (cloud)</option>
+      <option value="rules" {{ 'selected' if selected_provider == 'rules' }}>Basic rules (offline)</option>
+    </select>
+    <label class="flex gap-2 items-start text-sm mt-3">
+      <input type="checkbox" name="allow_external" value="true" class="mt-1">
+      <span>I agree to send my resume text to Groq for extraction. Use only if Groq is selected.</span>
+    </label>
+    <p class="text-xs text-muted mt-2">Ollama runs locally. If the selected model is unavailable, the app uses basic extraction and tells you.</p>
+  </div>
+  <button class="btn btn-primary" type="submit">Read my CV</button>
+</form>
+
+<form action="/profile/save" method="post" class="bg-white border border-line rounded-xl p-5 grid gap-4 sm:grid-cols-2">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <div><label class="font-semibold text-sm" for="name">Full name</label><input class="field" id="name" name="name" value="{{ user.name or '' }}"></div>
+  <div><label class="font-semibold text-sm" for="email">Your email</label><input class="field" id="email" name="email" value="{{ user.email or '' }}"></div>
+  <div><label class="font-semibold text-sm" for="city">City</label><input class="field" id="city" name="city" value="{{ user.city or '' }}" placeholder="Bengaluru"></div>
+  <div><label class="font-semibold text-sm" for="goal_role">The role you want</label><input class="field" id="goal_role" name="goal_role" value="{{ user.goal_role or '' }}" placeholder="a product internship"></div>
+  <div class="sm:col-span-2"><label class="font-semibold text-sm" for="education">Colleges (comma separated)</label><input class="field" id="education" name="education" value="{{ user.education|csv }}" placeholder="IIT Bombay"></div>
+  <div class="sm:col-span-2"><label class="font-semibold text-sm" for="companies">Past companies</label><input class="field" id="companies" name="companies" value="{{ user.companies|csv }}" placeholder="Flipkart"></div>
+  <div><label class="font-semibold text-sm" for="skills">Skills</label><input class="field" id="skills" name="skills" value="{{ user.skills|csv }}" placeholder="python, product"></div>
+  <div><label class="font-semibold text-sm" for="interests">Industries you like</label><input class="field" id="interests" name="interests" value="{{ user.interests|csv }}" placeholder="fintech, edtech"></div>
+  <div class="sm:col-span-2"><button class="btn btn-primary" type="submit">Save and find people</button></div>
+</form>
+{% endblock %}
