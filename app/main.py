@@ -110,7 +110,8 @@ def user_ready(u):
     return bool(u["education"] or u["companies"] or u["skills"] or u["interests"])
 
 def founder_rows(conn, fid=None):
-    q = """SELECT f.*, s.name sname, s.sector, s.city, s.stage, s.website, s.description, s.source_url
+    q = """SELECT f.*, s.name sname, s.sector, s.city, s.stage, s.website, s.description, s.tech_skills,
+                  s.source_url AS startup_source_url
            FROM founders f JOIN startups s ON s.id=f.startup_id"""
     cur = conn.execute(q + (" WHERE f.id=?" if fid else ""), (fid,) if fid else ())
     rows = []
@@ -120,7 +121,7 @@ def founder_rows(conn, fid=None):
             d[k] = jl(d[k])
         d["startup"] = {"id": d["startup_id"], "name": d["sname"], "sector": d["sector"], "city": d["city"],
                         "stage": d["stage"], "website": d["website"], "description": d["description"],
-                        "source_url": d["source_url"]}
+                        "source_url": d["startup_source_url"], "tech_skills": jl(d["tech_skills"])}
         rows.append(d)
     return rows
 

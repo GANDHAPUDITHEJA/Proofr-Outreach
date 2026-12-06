@@ -13,6 +13,10 @@ ALIASES = {
     "iim bangalore": ["indian institute of management bangalore", "iimb"],
     "nit trichy": ["national institute of technology tiruchirappalli", "nit tiruchirappalli"],
     "stanford university": ["stanford"],
+    "ai": ["artificial intelligence"],
+    "ml": ["machine learning"],
+    "javascript": ["js"],
+    "typescript": ["ts"],
 }
 _LOOKUP = {a: canon for canon, al in ALIASES.items() for a in al + [canon]}
 

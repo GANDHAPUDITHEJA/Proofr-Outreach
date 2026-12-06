@@ -1,65 +1,144 @@
 # Proofr Outreach
 
-A local prototype for matching a candidate profile with Indian startup founders, drafting fact-grounded outreach, and tracking outreach status.
+Proofr Outreach is a local prototype for exploring Indian startup opportunities and preparing personalized founder outreach. Create an account, add your background, review startup matches, edit email drafts, and track outreach.
 
-## What works
+> **Email safety:** the app can send only a test email to the signed-in account's own login email. It does not send emails to founders. Founder email addresses are blank in the sample data.
 
-- Add a profile manually or extract candidate facts from a text-based PDF CV with local Ollama.
-- Register and log in with a separate account and password-protected profile.
-- Rank the seeded founders using deterministic, explainable rules.
-- Review, edit, save, and regenerate email drafts.
-- Send a test message only to the signed-in account's login email; `TEST_RECIPIENT` must match it.
-- Track draft, test-send, and manually recorded external outreach statuses.
+## What the app does
 
-Matching is rule-based. CV extraction uses local Ollama by default, with a rule-based fallback; optional Groq extraction requires an API key and explicit consent in the upload form. The seed contains 40 startup/founder rows. Founder emails are intentionally blank and no email-finding or verification is implemented. Source links point to official company websites; they do not independently verify every founder fact. Treat the data as a research sample, not a contact-ready list.
+1. **Create an account and profile.** Register and enter your education, previous companies, skills, interests, and target role.
+2. **Extract resume details (optional).** Upload a text-based PDF resume. Local Ollama is the default extractor; the app asks you to review and correct extracted details before saving. If Ollama is unavailable, basic rule-based extraction is used. Groq is optional and only receives resume text if you configure it and explicitly consent in the upload flow.
+3. **Explore matches.** The app ranks a sample of 40 Indian startups/founders using explainable overlap in profile facts, including technical tags such as Python, Java, AI, and ML.
+4. **Review profiles and drafts.** View the available founder/company details and edit or regenerate a personalized draft. Technical tags are relevance hints, not verified company technology stacks or job requirements.
+5. **Test and track outreach.** If SMTP is configured, send a test message to your own account email. The dashboard tracks drafts, test sends, and statuses you record manually; it does not send to startup contacts.
 
-## Setup
+This is a local prototype, not a hosted or production-ready service. The dataset is for demonstrating the workflow and is not contact-ready: most founder details need further source verification, and no founder email discovery or verification is implemented. See [METHODOLOGY.md](METHODOLOGY.md) for the sourcing approach, estimates, and limitations.
+
+## Requirements
+
+- Python 3
+- Windows PowerShell, macOS, or Linux terminal
+- Ollama only if you want local LLM resume extraction
+- SMTP credentials only if you want to send yourself a test email
+- Groq API key only if you choose Groq extraction (optional)
+
+No API key is needed to run the core app, match profiles, or draft emails.
+
+## Run locally
+
+Run these commands from the project directory.
+
+### Windows PowerShell
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 Copy-Item .env.example .env
+python -c "import secrets; print(secrets.token_urlsafe(48))"
+```
+
+Copy the generated secret into `.env` as the value for `SESSION_SECRET`. You can leave the other settings unchanged if you are not using SMTP, Groq, or Ollama overrides. Then start the app:
+
+```powershell
 uvicorn app.main:app --reload
 ```
 
-Open `http://127.0.0.1:8000` and create an account. Configure SMTP only if you want to send a test message to that account's login email; set `TEST_RECIPIENT` to the same address. Never commit `.env`.
-Create an account on first use. Set `SESSION_SECRET` in `.env` to a long random value (for example, generate one with `python -c "import secrets; print(secrets.token_urlsafe(48))"`). Set `COOKIE_SECURE=true` when serving the app over HTTPS.
+### macOS or Linux
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+cp .env.example .env
+python -c "import secrets; print(secrets.token_urlsafe(48))"
+```
+
+Copy the generated secret into `.env` as the value for `SESSION_SECRET`, then start the app:
+
+```bash
+uvicorn app.main:app --reload
+```
+
+Open [http://127.0.0.1:8000](http://127.0.0.1:8000) and register a local account. The application creates or updates `outreach.db` and loads the startup CSV automatically when it starts.
 
 ## Resume extraction
 
-Install/start Ollama locally and ensure the default model is present:
+For local extraction, install and start Ollama, then download the default model:
 
 ```powershell
 ollama pull llama3.2:latest
 ```
 
-The app calls Ollama at `http://127.0.0.1:11434` by default with the smaller `llama3.2:latest`, a 2,048-token context window, and a 256-token output cap. It keeps the model warm for 10 minutes to speed up repeat uploads. Override `OLLAMA_MODEL` in your local `.env` if you prefer another model. If Ollama is unavailable or extraction fails, the upload flow tells you and falls back to basic rules. Review and correct the prefilled form, then save it.
+The app connects to `http://127.0.0.1:11434` by default. Configure `OLLAMA_URL` or `OLLAMA_MODEL` in your local `.env` to use a different local endpoint or model. If the model is unavailable or extraction fails, the app falls back to basic extraction and lets you review the fields.
 
-Groq is optional. Set `GROQ_API_KEY` and, if needed, `GROQ_MODEL` in your local `.env`, select Groq in the upload form, and check the consent box. The resume text is sent to Groq only after that explicit consent. Never put API keys in the repository.
+Groq is optional. Add `GROQ_API_KEY` and, if needed, `GROQ_MODEL` to your local `.env`; choose Groq in the upload form and provide consent before resume text is sent to the service. Never add real API keys to `.env.example` or commit them.
 
-Run the focused tests with:
+## Test email setup
+
+Sending is optional and requires SMTP settings in `.env`:
+
+- `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, and `SMTP_PASS`
+- `TEST_RECIPIENT`, set to the same email address used to sign in to the app
+
+For Gmail, use an app password where required by Google; do not use or commit your account password. The app checks that the test recipient matches the signed-in account's login email. A `test_sent` status means the message went to your own test inbox, not to a founder. Do not configure this prototype to contact real founders.
+
+## Data and matching
+
+`data/startups.csv` contains 40 startup/founder sample rows and is the source used to seed the local database. The `tech_skills` values (for example Python, Java, AI, and ML) are sample relevance tags. They do not confirm a company's actual stack, current hiring needs, or a founder's personal skills. Founder email fields are intentionally blank and unverified. Read [METHODOLOGY.md](METHODOLOGY.md) before treating the sample data or email-cost estimates as researched facts.
+
+Matching and email drafting use deterministic rules and templates; they do not call an LLM. Ollama/Groq are only used for optional resume extraction.
+
+## Run tests
 
 ```powershell
 python -m unittest discover -s tests -v
 ```
 
-## Data and sourcing
+Run this with the project's virtual environment activated.
 
-`data/startups.csv` is the seed dataset loaded by `seed.py` and contains 40 startup/founder rows. It includes official company websites but not separate citations for every founder biography. Founder email addresses are blank; do not guess them or treat this as contact-ready data. See [METHODOLOGY.md](METHODOLOGY.md) for sourcing and verification limitations.
+## Project structure
 
-## Structure
+```text
+app/
+  auth.py             Password hashing and account authentication helpers
+  emailer.py          Draft generation and test-only email delivery
+  main.py             FastAPI routes and application startup
+  matcher.py          Explainable profile-to-founder matching
+  models.py           SQLite schema, migrations, and connection helper
+  normalize.py        Skill and profile term normalization
+  parser.py           PDF text extraction and basic profile parsing
+  resume_llm.py       Optional Ollama/Groq structured extraction
+  templates/          Jinja2 pages
+data/
+  startups.csv        Sample startup/founder dataset
+tests/                Focused automated tests
+seed.py               Loads or updates startup records from the CSV
+METHODOLOGY.md        Local methodology draft for the assignment
+```
 
-- `app/main.py` — FastAPI routes and workflow
-- `app/models.py` — SQLite schema
-- `app/parser.py` — PDF text extraction and deterministic profile parsing fallback
-- `app/resume_llm.py` — structured Ollama/Groq resume extraction
-- `app/matcher.py` — explainable rule-based ranking
-- `app/emailer.py` — draft generation and test-only sending
-- `app/templates/` — Jinja2 screens
-- `seed.py` / `data/startups.csv` — sample database seed
-- `tests/` — focused matcher, email safety, and resume extraction tests
+## Local configuration and files
 
-## Safety
+- `.env` contains local secrets and configuration. It is ignored by Git; keep it on your machine.
+- `.env.example` contains placeholders and is safe to commit.
+- `outreach.db` contains local accounts, profiles, drafts, and statuses. It is ignored by Git and should not be shared.
+- `.venv/`, Python bytecode, and test/tool caches are generated locally and ignored.
 
-The in-app send route requires `TEST_RECIPIENT` to exactly match the signed-in account's login email, and the sender helper independently checks the configured test recipient. `test_sent` means a test email went to the account owner, not that the founder was contacted. The app does not send to startup contacts.
+The local database is not a shared or production database. Back it up yourself if you need to preserve local test data.
+
+## Current limitations
+
+- No hosted deployment is configured.
+- The 40-row startup list is a small demo sample; most founder claims need independent sources and date-checked review.
+- Founder emails are not discovered or verified.
+- Matching weights are hand-set and have not been evaluated against user feedback.
+- Resume extraction can be incorrect; review the extracted profile before saving.
+- Local authentication is for a prototype and does not include email verification, password reset, or production hardening.
+- External outreach statuses are recorded manually; the app does not contact founders.
+- Some browser styles/scripts load from public CDNs and require an internet connection.
+
+## Assignment submission notes
+
+- [METHODOLOGY.md](METHODOLOGY.md) is a local draft, not a Google Doc or shareable link.
+- No hosted app is configured.
+- Create and push the Git repository yourself; this project does not automate submission.

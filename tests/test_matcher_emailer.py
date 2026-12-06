@@ -41,6 +41,19 @@ class MatcherEmailerTests(unittest.TestCase):
         self.assertIn("a product role", body)
         self.assertEqual(subject, "Quick note from a fellow IIT Bombay alum")
 
+    def test_company_technical_tags_match_candidate_skills_without_claiming_founder_expertise(self):
+        user = {**self.user, "education": [], "companies": [], "skills": ["Python", "Machine Learning"], "interests": []}
+        startup = {**self.startup, "tech_skills": ["python", "ML"]}
+        founder = {**self.founder, "education": [], "past_companies": [], "skills": []}
+
+        score, reasons, facts = score_founder(user, founder, startup)
+        _, body = build_email(user, founder, startup, facts)
+
+        self.assertGreater(score, 0)
+        self.assertEqual(facts["technical_skills"], ["Python", "Machine Learning"])
+        self.assertTrue(any("Technical areas relevant" in reason for reason in reasons))
+        self.assertIn("experience with Python, Machine Learning", body)
+
     def test_send_refuses_recipient_other_than_configured_test_address(self):
         with patch.dict(os.environ, {"TEST_RECIPIENT": "me@example.com"}):
             with self.assertRaises(PermissionError):

@@ -24,7 +24,7 @@ CREATE TABLE IF NOT EXISTS users (
 CREATE TABLE IF NOT EXISTS startups (
     id INTEGER PRIMARY KEY,
     name TEXT UNIQUE, sector TEXT, city TEXT, stage TEXT,
-    website TEXT, description TEXT, source_url TEXT
+    website TEXT, description TEXT, source_url TEXT, tech_skills TEXT
 );
 CREATE TABLE IF NOT EXISTS founders (
     id INTEGER PRIMARY KEY,
@@ -35,6 +35,7 @@ CREATE TABLE IF NOT EXISTS founders (
     skills TEXT,         -- JSON list
     email TEXT,
     email_status TEXT DEFAULT 'unverified', -- unverified | mx_ok | smtp_ok | invalid | catch_all
+    founder_source_url TEXT,
     UNIQUE(startup_id, name)
 );
 CREATE TABLE IF NOT EXISTS matches (
@@ -69,6 +70,12 @@ def init_db(path=DB_PATH):
         ):
             if column not in columns:
                 conn.execute(f"ALTER TABLE users ADD COLUMN {column} {definition}")
+        founder_columns = {row["name"] for row in conn.execute("PRAGMA table_info(founders)")}
+        if "founder_source_url" not in founder_columns:
+            conn.execute("ALTER TABLE founders ADD COLUMN founder_source_url TEXT")
+        startup_columns = {row["name"] for row in conn.execute("PRAGMA table_info(startups)")}
+        if "tech_skills" not in startup_columns:
+            conn.execute("ALTER TABLE startups ADD COLUMN tech_skills TEXT")
         conn.execute("""CREATE UNIQUE INDEX IF NOT EXISTS users_login_email_unique
                         ON users(login_email COLLATE NOCASE)
                         WHERE login_email IS NOT NULL AND login_email != ''""")

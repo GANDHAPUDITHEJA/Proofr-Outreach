@@ -11,6 +11,9 @@ def _hook(facts, f, s):
         return f"I noticed we both studied at {', '.join(facts['college'])}{extra}."
     if facts.get("company"):
         return f"I noticed we both worked at {', '.join(facts['company'])}."
+    if facts.get("technical_skills"):
+        skills = ", ".join(facts["technical_skills"][:2])
+        return f"My experience with {skills} has me interested in applying those skills to work like {s['name']} is doing."
     if facts.get("sector"):
         return f"I've been following {facts['sector']} closely and admire what {s['name']} is building."
     if facts.get("skills"):

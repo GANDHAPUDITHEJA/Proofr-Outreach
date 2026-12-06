@@ -1,5 +1,31 @@
+# Local configuration and secrets
 .env
-outreach.db
-__pycache__/
-*.pyc
+
+
+# Local database and SQLite sidecar files
+/outreach.db
+/outreach.db-*
+/outreach.db.*
+
+# Python virtual environments
 .venv/
+venv/
+env/
+
+# Python-generated files
+__pycache__/
+*.py[cod]
+
+# Test, type-checker, and linter caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Logs and common OS-generated files
+*.log
+.DS_Store
+Thumbs.db
+Desktop.ini

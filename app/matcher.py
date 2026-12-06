@@ -24,8 +24,10 @@ def score_founder(user: dict, founder: dict, startup: dict):
     """Returns (score 0-100, list of reasons, dict of structured shared facts)."""
     u_edu, f_edu = _norm(_load(user.get("education"))), _norm(_load(founder.get("education")))
     u_co, f_co = _norm(_load(user.get("companies"))), _norm(_load(founder.get("past_companies")))
-    u_sk = _norm(_load(user.get("skills"))) | _norm(_load(user.get("interests")))
+    user_skill_items = _load(user.get("skills")) + _load(user.get("interests"))
+    u_sk = _norm(user_skill_items)
     f_sk = _norm(_load(founder.get("skills")))
+    technical_skills = _norm(_load(startup.get("tech_skills")))
     u_int = _norm(_load(user.get("interests")))
 
     score, reasons, facts = 0.0, [], {}
@@ -45,11 +47,18 @@ def score_founder(user: dict, founder: dict, startup: dict):
         score += WEIGHTS["sector"]; facts["sector"] = sector
         reasons.append(f"You're interested in {sector}, which is what {startup['name']} does")
 
-    if u_sk & f_sk:
-        shared = sorted(u_sk & f_sk)
-        score += WEIGHTS["skills"] * min(len(shared), 3) / 3
-        facts["skills"] = shared
-        reasons.append(f"Shared skills/interests: {', '.join(shared)}")
+    shared = u_sk & f_sk
+    technical_shared = u_sk & technical_skills
+    if shared or technical_shared:
+        shared_skills = sorted(shared | technical_shared)
+        score += WEIGHTS["skills"] * min(len(shared_skills), 3) / 3
+        facts["skills"] = shared_skills
+        if shared:
+            reasons.append(f"Shared profile skills/interests: {', '.join(sorted(shared))}")
+        if technical_shared:
+            display_skills = _pretty(technical_shared, user_skill_items)
+            facts["technical_skills"] = display_skills
+            reasons.append(f"Technical areas relevant to this startup: {', '.join(display_skills)}")
 
     u_city, s_city = (user.get("city") or "").strip().lower(), (startup.get("city") or "").strip().lower()
     if u_city and u_city == s_city:
